@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questionário EAPB - Versão Longa</title>
+    <link rel="stylesheet" href="./css/questionario.css">
+    <style>
+        /* ==============================================
+           AJUSTES EXCLUSIVOS DA VERSÃO LONGA
+           Escala Likert ligeiramente mais compacta para
+           acomodar confortavelmente os 21 itens.
+           Edite aqui sem afetar a versão curta.
+           ============================================== */
+        .scale-option        { min-width: 90px; }
+        .score-display       { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- =============================================
+             CABEÇALHO — botão de voltar, indicador de
+             versão, título e subtítulo da escala
+             ============================================= -->
+        <div class="header">
+            <button class="back-button" onclick="window.location.href='./index.html'" title="Voltar">←</button>
+            <div class="version-indicator">Versão Longa</div>
+            <h1>Questionário EAPB</h1>
+            <p>Escala de Afeto do Português-Brasileiro</p>
+        </div>
+
+        <div class="content">
+
+            <!-- TELA 1: Introdução -->
+            <div class="intro-section" id="intro">
+                <h2>Bem-vindo ao Questionário EAPB</h2>
+                <div class="instructions">
+                    <!-- =============================================
+                         INSTRUÇÃO — edite o texto abaixo para
+                         alterar o enunciado exibido ao participante
+                         ============================================= -->
+                    <p>Indique o quanto você sentiu de cada emoção listada abaixo</p>
+                </div>
+                <button class="btn btn-primary" onclick="startQuestionnaire()">Iniciar Questionário</button>
+            </div>
+
+            <!-- TELA 2: Questões (gerenciada pelo JS) -->
+            <div class="questionnaire-section" id="questionnaire">
+                <div class="progress-text">
+                    <span id="progress-text">Questão 1 de 21</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+
+                <div class="question-card" id="question-card">
+                    <div class="question-text">
+                        <!-- =============================================
+                             ENUNCIADO DA QUESTÃO — para mudar o texto
+                             que antecede a palavra, edite CONFIG.questionTemplate
+                             em js/questionario-longo.js
+                             ============================================= -->
+                        Durante a última semana, o quanto você se sentiu
+                        <span class="emotion-word" id="emotion-word"></span>?
+                    </div>
+
+                    <!-- Escala Likert de 5 pontos — rótulos editáveis em CONFIG -->
+                    <div class="likert-scale">
+                        <div class="scale-option">
+                            <input type="radio" name="current-answer" value="1" id="option1">
+                            <label for="option1" class="scale-label">Muito pouco ou nada</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="current-answer" value="2" id="option2">
+                            <label for="option2" class="scale-label">Um pouco</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="current-answer" value="3" id="option3">
+                            <label for="option3" class="scale-label">Moderadamente</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="current-answer" value="4" id="option4">
+                            <label for="option4" class="scale-label">Bastante</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="current-answer" value="5" id="option5">
+                            <label for="option5" class="scale-label">Extremamente</label>
+                        </div>
+                    </div>
+
+                    <div class="validation-error" id="validation-error">
+                        Por favor, selecione uma opção antes de continuar.
+                    </div>
+                </div>
+
+                <div class="navigation">
+                    <button class="btn btn-secondary" onclick="previousQuestion()" id="prev-btn" disabled>Anterior</button>
+                    <button class="btn btn-primary" onclick="nextQuestion()" id="next-btn">Próxima</button>
+                </div>
+            </div>
+
+            <!-- TELA 3: Resultados (gerenciada pelo JS) -->
+            <div class="results-section" id="results">
+                <h2>Resultados do Questionário EAPB</h2>
+                <div class="results-card">
+                    <p>Obrigado por responder ao questionário. Suas respostas foram registradas com sucesso.</p>
+
+                    <!-- Cards de pontuação por fator (inseridos dinamicamente pelo JS) -->
+                    <div class="score-display" id="score-display"></div>
+
+                    <div class="export-section">
+                        <button class="btn btn-primary" onclick="exportResults()">Exportar Resultados (CSV)</button>
+                        <button class="btn btn-secondary" onclick="restartQuestionnaire()">Reiniciar Questionário</button>
+                        <button class="btn btn-secondary" onclick="window.location.href='./index.html'">Voltar ao Início</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="./js/questionario-longo.js"></script>
+</body>
+</html>

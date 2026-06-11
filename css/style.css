@@ -1,0 +1,205 @@
+/* ==============================================
+   VARIÁVEIS GLOBAIS — mexa aqui para customizar
+   as cores e fontes de toda a página de entrada
+   ============================================== */
+:root {
+    /* Gradiente do fundo da página */
+    --color-bg-start: #667eea;
+    --color-bg-end: #764ba2;
+
+    /* Cor do botão CTA (call-to-action) */
+    --color-cta-start: #4facfe;
+    --color-cta-end: #00f2fe;
+    --color-cta-shadow: rgba(79, 172, 254, 0.4);
+    --color-cta-shadow-hover: rgba(79, 172, 254, 0.6);
+
+    /* Textos */
+    --color-text-white: #ffffff;
+    --color-text-soft: rgba(255, 255, 255, 0.9);
+    --color-text-muted: rgba(255, 255, 255, 0.8);
+
+    /* Card */
+    --color-card-bg: rgba(255, 255, 255, 0.15);
+    --color-card-bg-hover: rgba(255, 255, 255, 0.25);
+    --color-card-border: rgba(255, 255, 255, 0.3);
+
+    /* Container */
+    --color-container-bg: rgba(255, 255, 255, 0.1);
+    --color-container-border: rgba(255, 255, 255, 0.2);
+
+    /* Tipografia */
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    /* Tamanhos de fonte */
+    --font-size-title: 3em;
+    --font-size-title-mobile: 2.5em;
+    --font-size-subtitle: 1.2em;
+    --font-size-card-title: 1.8em;
+    --font-size-icon: 3em;
+
+    /* Animação de entrada */
+    --animation-duration: 1s;
+}
+
+/* ==============================================
+   RESET E BASE
+   ============================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background: linear-gradient(135deg, var(--color-bg-start) 0%, var(--color-bg-end) 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+/* ==============================================
+   CONTAINER PRINCIPAL
+   ============================================== */
+.container {
+    background: var(--color-container-bg);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    padding: 60px;
+    max-width: 1000px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--color-container-border);
+    animation: fadeInUp var(--animation-duration) ease-out;
+}
+
+/* ==============================================
+   TÍTULOS
+   ============================================== */
+.main-title {
+    font-size: var(--font-size-title);
+    font-weight: 700;
+    color: var(--color-text-white);
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+    font-size: var(--font-size-subtitle);
+    color: var(--color-text-soft);
+    margin-bottom: 40px;
+    font-weight: 300;
+}
+
+/* ==============================================
+   GRID DE CARDS
+   ============================================== */
+.app-selector-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+/* ==============================================
+   CARDS DE APLICAÇÃO
+   ============================================== */
+.app-card {
+    background: var(--color-card-bg);
+    border-radius: 20px;
+    padding: 30px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--color-card-border);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+}
+
+.app-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    background: var(--color-card-bg-hover);
+}
+
+.app-icon {
+    font-size: var(--font-size-icon);
+    margin-bottom: 15px;
+    color: var(--color-text-white);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.app-title {
+    font-size: var(--font-size-card-title);
+    font-weight: 600;
+    color: var(--color-text-white);
+    margin-bottom: 10px;
+}
+
+.app-description {
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* ==============================================
+   BOTÃO CTA
+   ============================================== */
+.cta-button {
+    display: inline-block;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--color-cta-start) 0%, var(--color-cta-end) 100%);
+    color: var(--color-text-white);
+    box-shadow: 0 5px 15px var(--color-cta-shadow);
+}
+
+.cta-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px var(--color-cta-shadow-hover);
+}
+
+/* ==============================================
+   ANIMAÇÃO DE ENTRADA
+   ============================================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==============================================
+   RESPONSIVIDADE (mobile)
+   ============================================== */
+@media (max-width: 768px) {
+    .container {
+        padding: 40px 20px;
+    }
+
+    .main-title {
+        font-size: var(--font-size-title-mobile);
+    }
+
+    .app-selector-grid {
+        gap: 20px;
+    }
+}

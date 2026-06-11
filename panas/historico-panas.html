@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico PANAS - Visualização de Dados</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-adapter-date-fns/2.0.0/chartjs-adapter-date-fns.bundle.min.js"></script>
+
+    <link rel="stylesheet" href="./css/historico-panas.css">
+</head>
+<body>
+    <!-- NAVEGAÇÃO FIXA -->
+    <button class="back-button" onclick="window.location.href='./index.html'" title="Voltar para o hub PANAS">
+        ←
+    </button>
+    <button class="home-button" onclick="window.location.href='../index.html'" title="Voltar para o Seletor de Aplicações">
+        🏠
+    </button>
+
+    <div class="container">
+
+        <!-- CABEÇALHO -->
+        <div class="header">
+            <h1>Histórico PANAS</h1>
+            <p>Visualização e análise dos seus dados de afetos ao longo do tempo</p>
+        </div>
+
+        <!-- CONTROLES DE CARREGAMENTO -->
+        <div class="controls">
+            <h3>Carregar Dados</h3>
+            <div class="control-group">
+                <div class="file-input-wrapper">
+                    <input type="file" id="file-input" class="file-input" accept=".csv" multiple>
+                    <label for="file-input" class="file-input-label">
+                        📁 Selecionar Arquivos CSV
+                    </label>
+                </div>
+                <button class="btn btn-secondary" onclick="loadSampleData()">
+                    📊 Carregar Dados de Exemplo
+                </button>
+                <button class="btn btn-danger" onclick="clearData()">
+                    🗑️ Limpar Dados
+                </button>
+            </div>
+            <div id="file-status" class="file-status-msg"></div>
+        </div>
+
+        <!-- CARDS DE ESTATÍSTICAS -->
+        <div class="stats-grid" id="stats-grid" style="display: none;">
+            <div class="stat-card">
+                <div class="stat-value positive" id="avg-positive">0</div>
+                <div class="stat-label">Média Afeto Positivo</div>
+                <div class="stat-description">Últimas avaliações</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value negative" id="avg-negative">0</div>
+                <div class="stat-label">Média Afeto Negativo</div>
+                <div class="stat-description">Últimas avaliações</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value neutral" id="total-responses">0</div>
+                <div class="stat-label">Total de Respostas</div>
+                <div class="stat-description">Questionários completados</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value neutral" id="date-range">-</div>
+                <div class="stat-label">Período</div>
+                <div class="stat-description">Primeiro ao último registro</div>
+            </div>
+        </div>
+
+        <!-- GRÁFICO DE EVOLUÇÃO -->
+        <div class="chart-container">
+            <h3 class="chart-title">Evolução dos Afetos ao Longo do Tempo</h3>
+            <div class="chart-wrapper">
+                <canvas id="timeline-chart"></canvas>
+            </div>
+            <div id="no-data-message" class="no-data">
+                <div class="no-data-icon">📊</div>
+                <h3>Nenhum dado carregado</h3>
+                <p>Carregue arquivos CSV do questionário PANAS para visualizar os gráficos</p>
+            </div>
+        </div>
+
+        <!-- TABELA DE DADOS DETALHADOS -->
+        <div class="data-table" id="data-table" style="display: none;">
+            <h3>Dados Detalhados</h3>
+            <div class="table-scroll">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Data/Hora</th>
+                            <th>Afeto Positivo</th>
+                            <th>Afeto Negativo</th>
+                            <th>Duração (min)</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="data-table-body">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="./js/historico-panas.js"></script>
+</body>
+</html>

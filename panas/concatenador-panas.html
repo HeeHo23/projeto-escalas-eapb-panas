@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concatenador de CSVs PANAS</title>
+    <link rel="stylesheet" href="./css/concatenador-panas.css">
+</head>
+<body>
+    
+
+    <div class="container">
+        <div class="header">
+            <a href="./index.html" class="back-button" title="Voltar para o hub PANAS">←</a>
+            <a href="../index.html" class="home-button" title="Voltar para o Seletor de Aplicações">🏠</a>
+            <h1>Concatenador de CSVs PANAS</h1>
+            <p>Combine múltiplos arquivos CSV do questionário PANAS em um único arquivo</p>
+        </div>
+
+        <div class="content">
+            <div class="status-message" id="status-message"></div>
+
+            <div class="upload-section" id="upload-section">
+                <input type="file" id="file-input" class="file-input" accept=".csv" multiple>
+                <button class="btn-primary" onclick="document.getElementById('file-input').click()">
+                    Selecionar Arquivos CSV
+                </button>
+                <div class="upload-text">
+                    Ou arraste e solte os arquivos CSV aqui
+                </div>
+                <div class="upload-text">
+                    <small>Selecione múltiplos arquivos CSV gerados pelo questionário PANAS</small>
+                </div>
+            </div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Processando arquivos...</p>
+            </div>
+
+            <div class="files-list" id="files-list" style="display: none;">
+                <h3>Arquivos Selecionados</h3>
+                <div id="files-container"></div>
+            </div>
+
+            <div class="actions-section" id="actions-section" style="display: none;">
+                <button class="btn btn-primary" onclick="concatenateFiles()" id="concatenate-btn">
+                    Concatenar Arquivos
+                </button>
+                <button class="btn btn-secondary" onclick="previewData()" id="preview-btn">
+                    Visualizar Dados
+                </button>
+                <button class="btn btn-secondary" onclick="clearFiles()">
+                    Limpar Tudo
+                </button>
+                <button class="btn btn-success" onclick="downloadConcatenatedCSV()" id="download-btn" style="display: none;">
+                    Baixar CSV Concatenado
+                </button>
+            </div>
+
+            <div class="stats-section" id="stats-section" style="display: none;">
+                <h3>Estatísticas dos Dados</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-total-sessions">0</div>
+                        <div class="stat-label">Total de Sessões</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="stat-date-range">-</div>
+                        <div class="stat-label">Período</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value positive" id="stat-avg-positive">0</div>
+                        <div class="stat-label">Média Afeto Positivo</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value negative" id="stat-avg-negative">0</div>
+                        <div class="stat-label">Média Afeto Negativo</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-section" id="preview-section" style="display: none;">
+                <h3>Visualização dos Dados Concatenados (Primeiros 20 registros)</h3>
+                <div class="table-scroll">
+                    <table class="preview-table" id="preview-table">
+                        <thead id="preview-header"></thead>
+                        <tbody id="preview-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/concatenador-panas.js"></script>
+</body>
+</html>

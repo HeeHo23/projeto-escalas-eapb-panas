@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questionário PANAS - Versão traduzida por Carvalho et al. (2013)</title>
+    <link rel="stylesheet" href="../eapb/css/questionario.css">
+    <style>
+        /* ==============================================
+           AJUSTES EXCLUSIVOS DO PANAS
+           O score-display usa flexbox em vez de grid
+           para acomodar exatamente 2 fatores lado a lado.
+           Edite aqui sem afetar os questionários EAPB.
+           ============================================== */
+        .score-display {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .score-item {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        /* Score maior (2 itens vs 8 do EAPB longo) */
+        .score-value {
+            font-size: 2.5em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- =============================================
+             CABEÇALHO — botão de voltar, título e
+             referência bibliográfica da escala
+             ============================================= -->
+        <div class="header">
+            <button class="back-button" onclick="window.location.href='./index.html'" title="Voltar">←</button>
+            <h1>Questionário PANAS</h1>
+            <p>Escala de Afetos Positivos e Negativos — Versão traduzida por Carvalho et al. (2013)</p>
+        </div>
+
+        <div class="content">
+
+            <!-- TELA 1: Introdução -->
+            <div class="intro-section" id="intro">
+                <h2>Bem-vindo ao Questionário PANAS</h2>
+                <div class="instructions">
+                    <!-- =============================================
+                         INSTRUÇÃO — edite o texto abaixo para
+                         alterar o enunciado exibido ao participante
+                         ============================================= -->
+                    <p>Indique o quanto você sentiu de cada emoção listada abaixo.</p>
+                </div>
+                <button class="btn btn-primary" onclick="startQuestionnaire()">Iniciar Questionário</button>
+            </div>
+
+            <!-- TELA 2: Questões (gerenciada pelo JS) -->
+            <div class="questionnaire-section" id="questionnaire">
+                <div class="progress-text">
+                    <span id="progress-text">Questão 1 de 20</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+
+                <div class="question-card" id="question-card">
+                    <div class="question-text">
+                        Durante a última semana, o quanto você se sentiu
+                        <span class="emotion-word" id="emotion-word"></span>?
+                    </div>
+
+                    <!-- Escala Likert de 5 pontos -->
+                    <div class="likert-scale">
+                        <div class="scale-option">
+                            <input type="radio" name="current-answer" value="1" id="option1">
+                            <label for="option1" class="scale-label">Muito pouco ou nada</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="current-answer" value="2" id="option2">
+                            <label for="option2" class="scale-label">Um pouco</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="current-answer" value="3" id="option3">
+                            <label for="option3" class="scale-label">Moderadamente</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="current-answer" value="4" id="option4">
+                            <label for="option4" class="scale-label">Bastante</label>
+                        </div>
+                        <div class="scale-option">
+                            <input type="radio" name="current-answer" value="5" id="option5">
+                            <label for="option5" class="scale-label">Extremamente</label>
+                        </div>
+                    </div>
+
+                    <div class="validation-error" id="validation-error">
+                        Por favor, selecione uma opção antes de continuar.
+                    </div>
+                </div>
+
+                <div class="navigation">
+                    <button class="btn btn-secondary" onclick="previousQuestion()" id="prev-btn" disabled>Anterior</button>
+                    <button class="btn btn-primary" onclick="nextQuestion()" id="next-btn">Próxima</button>
+                </div>
+            </div>
+
+            <!-- TELA 3: Resultados -->
+            <div class="results-section" id="results">
+                <h2>Resultados do Questionário PANAS</h2>
+                <div class="results-card">
+                    <p>Obrigado por responder ao questionário. Suas respostas foram registradas com sucesso.</p>
+
+                    <!-- =============================================
+                         CARDS DE SCORE — IDs usados pelo JS para
+                         injetar as pontuações calculadas.
+                         Edite score-label e score-range para mudar
+                         os textos; não altere os IDs.
+                         ============================================= -->
+                    <div class="score-display">
+                        <div class="score-item">
+                            <div class="score-value" id="positive-score">—</div>
+                            <div class="score-label">Afeto Positivo</div>
+                            <div class="score-range">(10 – 50)</div>
+                        </div>
+                        <div class="score-item">
+                            <div class="score-value" id="negative-score">—</div>
+                            <div class="score-label">Afeto Negativo</div>
+                            <div class="score-range">(10 – 50)</div>
+                        </div>
+                    </div>
+
+                    <div class="export-section">
+                        <button class="btn btn-primary" onclick="exportResults()">Exportar Resultados (CSV)</button>
+                        <button class="btn btn-secondary" onclick="restartQuestionnaire()">Reiniciar Questionário</button>
+                        <button class="btn btn-secondary" onclick="window.location.href='./index.html'">Voltar ao Início</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="./js/questionario-panas.js"></script>
+</body>
+</html>

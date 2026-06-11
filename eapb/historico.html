@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico EAPB - Visualização de Dados</title>
+
+    <!-- Dependências externas (CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.3.2/papaparse.min.js"></script>
+
+    <link rel="stylesheet" href="./css/historico.css">
+</head>
+<body>
+    <div class="container">
+
+        <!-- =============================================
+             CABEÇALHO — dois botões de navegação:
+             ← volta para o hub EAPB
+             🏠 volta para o seletor principal
+             ============================================= -->
+        <div class="header">
+            <a href="./index.html" class="back-button" title="Voltar para o hub EAPB">←</a>
+            <a href="../index.html" class="home-button" title="Voltar para o Seletor de Aplicações">🏠</a>
+            <h1>Histórico EAPB</h1>
+            <p>Visualização e análise dos seus dados de afetos ao longo do tempo</p>
+        </div>
+
+        <div class="content">
+
+            <!-- =============================================
+                 UPLOAD DE ARQUIVOS CSV
+                 Aceita múltiplos arquivos simultaneamente
+                 ============================================= -->
+            <div class="upload-section">
+                <div class="upload-box">
+                    <h2>Carregar Dados EAPB</h2>
+                    <label for="file-input" class="btn-file">📁 Selecionar Arquivos CSV</label>
+                    <input type="file" id="file-input" multiple accept=".csv">
+                    <div id="file-status" class="file-status"></div>
+                    <button class="btn btn-danger" onclick="clearData()">
+                        🗑️ Limpar Dados
+                    </button>
+                </div>
+            </div>
+
+            <!-- =============================================
+                 FILTROS DE VERSÃO
+                 Mostrado apenas após carregar dados
+                 ============================================= -->
+            <div class="version-filter" id="version-filter" style="display: none;">
+                <span class="filter-label">Filtrar por versão:</span>
+                <button class="filter-btn active" data-version="all">Todas</button>
+                <button class="filter-btn" data-version="curta">Versão Curta</button>
+                <button class="filter-btn" data-version="longa">Versão Longa</button>
+            </div>
+
+            <!-- Cards de estatísticas (gerados dinamicamente pelo JS) -->
+            <div class="stats-grid" id="stats-grid" style="display: none;"></div>
+
+            <!-- =============================================
+                 GRÁFICOS
+                 Cada gráfico tem um botão "Ampliar" que
+                 abre o modal com controles de visualização
+                 ============================================= -->
+            <div class="charts-grid" id="charts-grid" style="display: none;">
+
+                <div class="chart-container">
+                    <div class="chart-title">
+                        <span>Evolução dos Fatores ao Longo do Tempo</span>
+                        <button class="expand-btn" onclick="expandChart('timeline')">🔍 Ampliar</button>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="timeline-chart"></canvas>
+                    </div>
+                    <div id="no-data-timeline" class="no-data">
+                        <div class="no-data-icon">📊</div>
+                        <h3>Nenhum dado carregado</h3>
+                        <p>Carregue arquivos CSV do questionário EAPB para visualizar os gráficos</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-title">
+                        <span>Distribuição de Fatores</span>
+                        <button class="expand-btn" onclick="expandChart('factors')">🔍 Ampliar</button>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="factors-chart"></canvas>
+                    </div>
+                    <div id="no-data-factors" class="no-data">
+                        <div class="no-data-icon">📊</div>
+                        <h3>Nenhum dado carregado</h3>
+                        <p>Carregue arquivos CSV para ver a distribuição por fatores</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Tabela de dados detalhados -->
+            <div class="data-table" id="data-table" style="display: none;">
+                <h3>Dados Detalhados</h3>
+                <div style="overflow-x: auto;">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Data/Hora</th>
+                                <th>Versão</th>
+                                <th>Duração</th>
+                                <th>Fatores</th>
+                            </tr>
+                        </thead>
+                        <tbody id="data-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Mensagem de erro -->
+            <div id="error-message"></div>
+
+        </div>
+    </div>
+
+    <!-- =============================================
+         MODAL DE GRÁFICO EXPANDIDO
+         Inclui sidebar com controles de toggle/ordenação
+         ============================================= -->
+    <div id="chart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="modal-chart">
+                <h2 id="modal-title">Gráfico Expandido</h2>
+                <div class="modal-chart-wrapper">
+                    <canvas id="modal-chart-canvas"></canvas>
+                </div>
+            </div>
+            <div class="modal-sidebar">
+                <h3>Controles de Visualização</h3>
+                <!-- Controles inseridos dinamicamente pelo JS -->
+                <div id="toggle-controls"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/historico.js"></script>
+</body>
+</html>
